@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wi-Fi Connection Troubleshooting Guide</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f7f9fb; --surface:#ffffff; --text:#1c2733; --muted:#566574; --line:#d5dde5; --accent:#0b6b8a; --accent-bg:#e3f1f6; --warn:#8a4b0b; --warn-bg:#fdf0e0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11181f; --surface:#1a232c; --text:#e6edf3; --muted:#9fb0bf; --line:#2c3a47; --accent:#6cc4de; --accent-bg:#17303b; --warn:#f0b97a; --warn-bg:#3a2a16;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11181f; --surface:#1a232c; --text:#e6edf3; --muted:#9fb0bf; --line:#2c3a47; --accent:#6cc4de; --accent-bg:#17303b; --warn:#f0b97a; --warn-bg:#3a2a16;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.92rem}
+.intro{background:var(--accent-bg);border-left:4px solid var(--accent);padding:12px 14px;border-radius:4px;margin:18px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-bg);font-weight:600}
+tr:last-child td{border-bottom:none}
+ol,ul{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details[open] summary{margin-bottom:8px}
+.escalate{background:var(--warn-bg);border-left:4px solid var(--warn);padding:12px 14px;border-radius:4px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin-top:36px}
+code{background:var(--accent-bg);padding:1px 5px;border-radius:3px;font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Wi-Fi Connection Troubleshooting Guide</h1>
+  <p class="meta">Prepared by Sneha Bharambe | Technical documentation sample | Applies to home routers and Wi-Fi enabled devices such as phones, laptops and IoT sensors</p>
+</header>
+
+<div class="intro">
+  <p><strong>Who this is for:</strong> anyone whose device will not connect to Wi-Fi, connects but has no internet, or keeps disconnecting.</p>
+  <p><strong>How to use it:</strong> find your symptom in the table, try the fixes in order, and stop when the problem is solved.</p>
+</div>
+
+<h2>Before you start: quick checks</h2>
+<ol>
+  <li>Check that Wi-Fi is turned on and Airplane mode is off on the device.</li>
+  <li>Check whether other devices can use the same network. This shows whether the problem is the device or the router.</li>
+  <li>Check that the router has power and its lights are on.</li>
+  <li>Move closer to the router. Walls and distance weaken the signal.</li>
+</ol>
+
+<h2>Symptoms, causes and fixes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Network name does not appear</td><td>Router is off, out of range, or hiding its name</td><td>Check power and move closer. Restart the router. Join the hidden network by typing its name manually.</td></tr>
+    <tr><td>"Incorrect password" message</td><td>Wrong password, or the password was changed</td><td>Retype carefully, checking capital letters. Check the label on the router. Forget the network on the device and join again.</td></tr>
+    <tr><td>Connected, but no internet</td><td>Internet service is down, or the router has lost its connection</td><td>Test another device. Restart the modem and router. If still down, contact the internet provider.</td></tr>
+    <tr><td>Connection is slow</td><td>Weak signal, too many devices, or network congestion</td><td>Move closer, disconnect unused devices, and switch to the 5 GHz network if available.</td></tr>
+    <tr><td>Keeps disconnecting</td><td>Signal interference, outdated router software, or power saving settings</td><td>Move the router away from microwaves and thick walls. Update the router firmware. Restart the router.</td></tr>
+    <tr><td>Only one device cannot connect</td><td>Device settings or a software glitch</td><td>Turn Wi-Fi off and on. Restart the device. Forget the network and reconnect. Update the device software.</td></tr>
+    <tr><td>IoT device or sensor will not join the network</td><td>Device only supports 2.4 GHz, or the password has special characters it cannot read</td><td>Connect it to a 2.4 GHz network. Check the device manual. Try a simpler password to test.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Step-by-step fixes</h2>
+<details>
+  <summary>How to restart the router correctly</summary>
+  <ol>
+    <li>Unplug the power cable from the router (and the modem, if separate).</li>
+    <li>Wait 30 seconds.</li>
+    <li>Plug the modem in first and wait until its lights are steady.</li>
+    <li>Plug the router in and wait 1 to 2 minutes.</li>
+    <li>Reconnect the device and test the connection.</li>
+  </ol>
+</details>
+<details>
+  <summary>How to forget a network and reconnect</summary>
+  <ol>
+    <li>Open the Wi-Fi settings on the device.</li>
+    <li>Select the network and choose "Forget" or "Remove".</li>
+    <li>Select the network again from the list.</li>
+    <li>Enter the password and connect.</li>
+  </ol>
+</details>
+<details>
+  <summary>How to check if the problem is the router or the internet provider</summary>
+  <ol>
+    <li>Connect a device to the router and open a website.</li>
+    <li>If the router lights show a warning (often red or orange), check the router manual for what the light means.</li>
+    <li>If the lights look normal but there is no internet, restart the modem and router.</li>
+    <li>If the problem remains, call the provider and give them the details from the issue log below.</li>
+  </ol>
+</details>
+
+<h2>When to ask for more help</h2>
+<div class="escalate">
+  <p>Contact the internet provider or the device manufacturer if:</p>
+  <ul>
+    <li>No device can get internet after restarting the modem and router.</li>
+    <li>The router shows a warning light that does not clear.</li>
+    <li>The problem keeps coming back after every fix.</li>
+  </ul>
+  <p>Have the router model, the time the problem started, and the fixes already tried ready.</p>
+</div>
+
+<h2>Issue log template</h2>
+<p>Recording problems helps spot patterns, such as the same issue happening at the same time each day.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Date</th><th>Device</th><th>Symptom</th><th>Fix tried</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Example: 10 Nov</td><td>Laptop</td><td>Connected, no internet</td><td>Restarted router</td><td>Solved</td></tr>
+    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="note">About this guide: written as a sample of technical documentation. The first draft was made with an AI assistant, then checked and edited by Sneha Bharambe. Steps may differ slightly between router and device brands.</p>
+</main>
+</body>
+</html>
